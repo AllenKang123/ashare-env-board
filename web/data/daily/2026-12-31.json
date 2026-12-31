@@ -1,10 +1,10 @@
 {
  "format": 1,
- "data_source": "ifind",
+ "data_source": "free",
  "as_of": "2026-12-31",
- "as_of_time": "2026-12-31 16:00",
- "fetched_at": "2026-12-31 18:45:51 +0800",
- "fetched_ts": 1798713951,
+ "as_of_time": "2026-12-31 16:14",
+ "fetched_at": "2026-12-31 21:08:36 +0800",
+ "fetched_ts": 1798722516,
  "market_state": "closed",
  "market_state_label": "已收盘 · 定稿",
  "is_final": true,
@@ -28,7 +28,7 @@
    "code": "399006",
    "close": 2227.2,
    "pct": 1.45,
-   "amount_yi": 3128.3
+   "amount_yi": 3102.3
   },
   {
    "name": "沪深300",
@@ -39,21 +39,21 @@
   }
  ],
  "breadth": {
-  "up": 4433,
-  "down": 683,
-  "flat": 107,
-  "total": 5223,
-  "up_ratio": 84.87,
-  "median_pct": 1.65,
+  "up": 3864,
+  "down": 637,
+  "flat": 106,
+  "total": 4607,
+  "up_ratio": 83.87,
+  "median_pct": 1.52,
   "five": [
-   506,
-   3927,
-   107,
-   611,
-   72
+   386,
+   3478,
+   106,
+   567,
+   70
   ],
-  "partial": false,
-  "source": "同花顺问财"
+  "partial": true,
+  "source": "腾讯排行（沪深主板+创业板）"
  },
  "turnover": {
   "date": "2026-12-31",
@@ -87,10 +87,9 @@
     "open_times": 0,
     "sealed_yi": 2.82,
     "float_yi": 50.74,
-    "turnover": 2.83,
+    "turnover": 2.84,
     "amount_yi": 1.44,
-    "sector": "计算机",
-    "reason": "网络安全+AI安全+AI-WorkForce+深圳国资"
+    "sector": "计算机设"
    },
    {
     "code": "003029",
@@ -104,8 +103,7 @@
     "float_yi": 55.17,
     "turnover": 17.17,
     "amount_yi": 9.34,
-    "sector": "计算机",
-    "reason": "抗量子密码研发+暂未形成相关收入+商用密码"
+    "sector": "软件开发"
    },
    {
     "code": "605255",
@@ -113,14 +111,13 @@
     "pct": 10.0,
     "boards": 3,
     "first_seal": "14:19:14",
-    "last_seal": "14:44:26",
-    "open_times": 6,
+    "last_seal": "15:00:00",
+    "open_times": 8,
     "sealed_yi": 0.01,
     "float_yi": 43.96,
     "turnover": 5.28,
     "amount_yi": 2.24,
-    "sector": "汽车",
-    "reason": "超跌修复+控股股东借款调整为无息+汽车胶管"
+    "sector": "汽车零部"
    },
    {
     "code": "601068",
@@ -134,8 +131,7 @@
     "float_yi": 110.57,
     "turnover": 0.4,
     "amount_yi": 0.44,
-    "sector": "建筑装饰",
-    "reason": "央企稳市+股东增持计划+拟收购九冶股权"
+    "sector": "专业工程"
    },
    {
     "code": "600850",
@@ -149,8 +145,7 @@
     "float_yi": 152.23,
     "turnover": 4.17,
     "amount_yi": 6.34,
-    "sector": "计算机",
-    "reason": "智能体安全+开源软件安全+数字新基建"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "001257",
@@ -159,13 +154,12 @@
     "boards": 2,
     "first_seal": "10:50:48",
     "last_seal": "11:06:15",
-    "open_times": 3,
+    "open_times": 2,
     "sealed_yi": 0.43,
     "float_yi": 31.33,
     "turnover": 27.37,
     "amount_yi": 8.2,
-    "sector": "有色金属",
-    "reason": "钼精矿+小庙岭选厂扩产+伴生铜回收"
+    "sector": "小金属"
    },
    {
     "code": "603458",
@@ -179,8 +173,7 @@
     "float_yi": 23.69,
     "turnover": 6.32,
     "amount_yi": 1.45,
-    "sector": "建筑装饰",
-    "reason": "无人驾驶+北斗技术+工程咨询"
+    "sector": "工程咨询"
    },
    {
     "code": "002987",
@@ -194,8 +187,7 @@
     "float_yi": 141.85,
     "turnover": 1.74,
     "amount_yi": 2.47,
-    "sector": "计算机",
-    "reason": "银企直联安全+银行系统改造+AI安全测试"
+    "sector": "软件开发"
    },
    {
     "code": "603138",
@@ -209,8 +201,7 @@
     "float_yi": 51.09,
     "turnover": 4.52,
     "amount_yi": 2.31,
-    "sector": "计算机",
-    "reason": "数据安全+数据库+定增募投"
+    "sector": "软件开发"
    },
    {
     "code": "000890",
@@ -224,8 +215,7 @@
     "float_yi": 16.11,
     "turnover": 4.29,
     "amount_yi": 0.69,
-    "sector": "环保",
-    "reason": "捐赠到账+净资产为负+或被实施退市风险警示"
+    "sector": "环保设备"
    },
    {
     "code": "688435",
@@ -239,8 +229,7 @@
     "float_yi": 25.56,
     "turnover": 13.09,
     "amount_yi": 3.34,
-    "sector": "计算机",
-    "reason": "数据安全+防勒索+华为供应商"
+    "sector": "软件开发"
    },
    {
     "code": "600571",
@@ -254,8 +243,21 @@
     "float_yi": 58.55,
     "turnover": 5.69,
     "amount_yi": 3.3,
-    "sector": "计算机",
-    "reason": "后量子密码机验证+智能体安全+金融AI"
+    "sector": "软件开发"
+   },
+   {
+    "code": "000573",
+    "name": "粤宏远Ａ",
+    "pct": 9.99,
+    "boards": 1,
+    "first_seal": "09:30:45",
+    "last_seal": "14:13:00",
+    "open_times": 1,
+    "sealed_yi": 0.26,
+    "float_yi": 49.47,
+    "turnover": 30.78,
+    "amount_yi": 13.56,
+    "sector": "房地产开"
    },
    {
     "code": "002197",
@@ -269,8 +271,7 @@
     "float_yi": 46.14,
     "turnover": 8.42,
     "amount_yi": 3.84,
-    "sector": "计算机",
-    "reason": "金融支付安全+加密键盘+开源鸿蒙"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "688132",
@@ -284,8 +285,7 @@
     "float_yi": 19.73,
     "turnover": 1.9,
     "amount_yi": 0.36,
-    "sector": "国防军工",
-    "reason": "数据安全+AI安全计算+云电脑"
+    "sector": "军工电子"
    },
    {
     "code": "000948",
@@ -299,8 +299,7 @@
     "float_yi": 65.48,
     "turnover": 5.11,
     "amount_yi": 3.27,
-    "sector": "计算机",
-    "reason": "金融AI风控+智能体安全+智能办公"
+    "sector": "软件开发"
    },
    {
     "code": "000017",
@@ -314,8 +313,7 @@
     "float_yi": 23.67,
     "turnover": 6.53,
     "amount_yi": 1.51,
-    "sector": "纺织服饰",
-    "reason": "深圳本地股+黄金珠宝+珠宝加工"
+    "sector": "饰品"
    },
    {
     "code": "001208",
@@ -329,8 +327,7 @@
     "float_yi": 37.51,
     "turnover": 7.38,
     "amount_yi": 2.72,
-    "sector": "电力设备",
-    "reason": "项目中标+可转债收购获批+特种线缆"
+    "sector": "电网设备"
    },
    {
     "code": "603052",
@@ -344,8 +341,7 @@
     "float_yi": 59.11,
     "turnover": 2.49,
     "amount_yi": 1.44,
-    "sector": "电子",
-    "reason": "光模块现货涨价+硅光芯片+送样验证"
+    "sector": "消费电子"
    },
    {
     "code": "002343",
@@ -359,8 +355,7 @@
     "float_yi": 25.67,
     "turnover": 11.02,
     "amount_yi": 2.74,
-    "sector": "传媒",
-    "reason": "AI影视+央视片单+委托理财"
+    "sector": "影视院线"
    },
    {
     "code": "605133",
@@ -374,12 +369,11 @@
     "float_yi": 70.72,
     "turnover": 4.18,
     "amount_yi": 2.88,
-    "sector": "汽车",
-    "reason": "前期回调+机器人结构件+行星滚柱丝杠"
+    "sector": "汽车零部"
    },
    {
     "code": "688031",
-    "name": "星环科技",
+    "name": "星环科技-U",
     "pct": 20.0,
     "boards": 1,
     "first_seal": "09:40:07",
@@ -389,8 +383,7 @@
     "float_yi": 80.82,
     "turnover": 13.08,
     "amount_yi": 10.23,
-    "sector": "计算机",
-    "reason": "支付安全+GPU认知数据库+信创数据库"
+    "sector": "软件开发"
    },
    {
     "code": "000938",
@@ -404,8 +397,7 @@
     "float_yi": 797.96,
     "turnover": 5.21,
     "amount_yi": 40.8,
-    "sector": "计算机",
-    "reason": "超节点+智算中心+Wi-Fi 7"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "301231",
@@ -419,8 +411,7 @@
     "float_yi": 20.48,
     "turnover": 16.04,
     "amount_yi": 3.21,
-    "sector": "传媒",
-    "reason": "AI漫剧+余禾文化+AI动画"
+    "sector": "出版"
    },
    {
     "code": "000547",
@@ -434,8 +425,7 @@
     "float_yi": 169.4,
     "turnover": 6.41,
     "amount_yi": 10.68,
-    "sector": "国防军工",
-    "reason": "数据安全+容灾备份+通信与指控"
+    "sector": "军工电子"
    },
    {
     "code": "603063",
@@ -449,8 +439,7 @@
     "float_yi": 82.81,
     "turnover": 4.25,
     "amount_yi": 3.46,
-    "sector": "电力设备",
-    "reason": "中压UPS+数据中心电源+海外测试"
+    "sector": "风电设备"
    },
    {
     "code": "600857",
@@ -464,8 +453,7 @@
     "float_yi": 27.46,
     "turnover": 4.08,
     "amount_yi": 1.1,
-    "sector": "商贸零售",
-    "reason": "债权转让+非经常性收益+百货零售"
+    "sector": "一般零售"
    },
    {
     "code": "003040",
@@ -479,8 +467,7 @@
     "float_yi": 67.25,
     "turnover": 9.86,
     "amount_yi": 6.42,
-    "sector": "通信",
-    "reason": "数据安全+数字人民币+量子加密"
+    "sector": "通信设备"
    },
    {
     "code": "000158",
@@ -494,8 +481,7 @@
     "float_yi": 256.09,
     "turnover": 13.08,
     "amount_yi": 32.78,
-    "sector": "计算机",
-    "reason": "华为昇腾+算力合作+新能源电力"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "688262",
@@ -509,23 +495,21 @@
     "float_yi": 127.28,
     "turnover": 10.94,
     "amount_yi": 13.21,
-    "sector": "电子",
-    "reason": "抗量子密码+金融POS芯片+RAID卡"
+    "sector": "半导体"
    },
    {
     "code": "601360",
     "name": "三六零",
     "pct": 9.96,
     "boards": 1,
-    "first_seal": "09:55:07",
-    "last_seal": "09:55:07",
+    "first_seal": "09:55:08",
+    "last_seal": "09:55:08",
     "open_times": 0,
     "sealed_yi": 4.24,
     "float_yi": 772.75,
     "turnover": 5.46,
     "amount_yi": 41.11,
-    "sector": "计算机",
-    "reason": "金蝶战略合作+金融安全+AI安全"
+    "sector": "软件开发"
    },
    {
     "code": "002212",
@@ -539,8 +523,7 @@
     "float_yi": 133.84,
     "turnover": 33.73,
     "amount_yi": 43.94,
-    "sector": "计算机",
-    "reason": "抗量子密评+银企直联防护+AI安全"
+    "sector": "软件开发"
    },
    {
     "code": "603626",
@@ -554,8 +537,7 @@
     "float_yi": 182.5,
     "turnover": 6.69,
     "amount_yi": 11.96,
-    "sector": "电子",
-    "reason": "机器人结构件+承接订单+小批量试产"
+    "sector": "消费电子"
    },
    {
     "code": "002048",
@@ -569,8 +551,7 @@
     "float_yi": 161.89,
     "turnover": 7.02,
     "amount_yi": 10.97,
-    "sector": "汽车",
-    "reason": "人形机器人+智元机器人+PEEK材料"
+    "sector": "汽车零部"
    },
    {
     "code": "001311",
@@ -584,8 +565,7 @@
     "float_yi": 31.77,
     "turnover": 12.85,
     "amount_yi": 3.92,
-    "sector": "汽车",
-    "reason": "谐波减速器+一体化压铸+汽车零部件"
+    "sector": "汽车零部"
    },
    {
     "code": "002338",
@@ -599,8 +579,7 @@
     "float_yi": 117.24,
     "turnover": 6.05,
     "amount_yi": 6.9,
-    "sector": "国防军工",
-    "reason": "高端装备智能制造+光栅传感器+长春光机所"
+    "sector": "军工电子"
    },
    {
     "code": "603373",
@@ -614,8 +593,7 @@
     "float_yi": 56.5,
     "turnover": 2.01,
     "amount_yi": 1.12,
-    "sector": "社会服务",
-    "reason": "金融安全服务+低空安全+国企改革"
+    "sector": "专业服务"
    },
    {
     "code": "600588",
@@ -629,8 +607,7 @@
     "float_yi": 367.67,
     "turnover": 3.64,
     "amount_yi": 13.08,
-    "sector": "计算机",
-    "reason": "财务系统安全+ERP+企业AI"
+    "sector": "软件开发"
    },
    {
     "code": "603912",
@@ -644,8 +621,7 @@
     "float_yi": 33.62,
     "turnover": 3.06,
     "amount_yi": 1.0,
-    "sector": "机械设备",
-    "reason": "液冷+数据中心+精密空调"
+    "sector": "通用设备"
    },
    {
     "code": "002380",
@@ -654,13 +630,12 @@
     "boards": 1,
     "first_seal": "10:35:30",
     "last_seal": "10:37:36",
-    "open_times": 3,
+    "open_times": 2,
     "sealed_yi": 0.07,
     "float_yi": 40.26,
     "turnover": 8.53,
     "amount_yi": 3.37,
-    "sector": "计算机",
-    "reason": "燃机TCS+自主可控PLC+工业AI"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "002292",
@@ -674,8 +649,7 @@
     "float_yi": 90.69,
     "turnover": 14.75,
     "amount_yi": 13.01,
-    "sector": "传媒",
-    "reason": "喜羊羊大电影+羊年IP+潮玩"
+    "sector": "文娱用品"
    },
    {
     "code": "300302",
@@ -689,12 +663,11 @@
     "float_yi": 89.25,
     "turnover": 15.76,
     "amount_yi": 13.29,
-    "sector": "计算机",
-    "reason": "AI存储+企业级SSD+定增注册获批"
+    "sector": "计算机设"
    },
    {
     "code": "688561",
-    "name": "奇安信",
+    "name": "奇安信-U",
     "pct": 20.01,
     "boards": 1,
     "first_seal": "10:42:53",
@@ -704,8 +677,7 @@
     "float_yi": 323.73,
     "turnover": 10.13,
     "amount_yi": 30.66,
-    "sector": "计算机",
-    "reason": "AI攻击风险雷达+AI安全+网络安全"
+    "sector": "软件开发"
    },
    {
     "code": "002178",
@@ -719,8 +691,7 @@
     "float_yi": 30.4,
     "turnover": 5.15,
     "amount_yi": 1.53,
-    "sector": "计算机",
-    "reason": "智慧医疗+合同能源托管+智慧城市"
+    "sector": "软件开发"
    },
    {
     "code": "603803",
@@ -734,8 +705,7 @@
     "float_yi": 36.24,
     "turnover": 10.53,
     "amount_yi": 3.73,
-    "sector": "通信",
-    "reason": "数据安全+光网络+算力网络"
+    "sector": "通信设备"
    },
    {
     "code": "603979",
@@ -749,8 +719,7 @@
     "float_yi": 333.55,
     "turnover": 1.22,
     "amount_yi": 3.96,
-    "sector": "有色金属",
-    "reason": "铜矿资源+矿山服务+铜价上涨"
+    "sector": "工业金属"
    },
    {
     "code": "603232",
@@ -764,8 +733,7 @@
     "float_yi": 65.18,
     "turnover": 28.99,
     "amount_yi": 18.21,
-    "sector": "计算机",
-    "reason": "抗量子密码+AI安全+网络安全"
+    "sector": "软件开发"
    },
    {
     "code": "002827",
@@ -779,8 +747,7 @@
     "float_yi": 140.79,
     "turnover": 3.12,
     "amount_yi": 4.29,
-    "sector": "基础化工",
-    "reason": "资产重组+铜矿+民爆概念+西藏国资"
+    "sector": "化学制品"
    },
    {
     "code": "002869",
@@ -794,8 +761,7 @@
     "float_yi": 22.6,
     "turnover": 4.33,
     "amount_yi": 0.95,
-    "sector": "计算机",
-    "reason": "车路协同+交通具身智能+智慧交通"
+    "sector": "计算机设"
    },
    {
     "code": "601168",
@@ -804,13 +770,12 @@
     "boards": 1,
     "first_seal": "11:10:30",
     "last_seal": "11:20:54",
-    "open_times": 4,
+    "open_times": 3,
     "sealed_yi": 0.72,
     "float_yi": 671.53,
     "turnover": 3.51,
     "amount_yi": 23.03,
-    "sector": "有色金属",
-    "reason": "铜价上涨+茶亭采矿权+玉龙三期"
+    "sector": "工业金属"
    },
    {
     "code": "603993",
@@ -819,13 +784,12 @@
     "boards": 1,
     "first_seal": "11:27:35",
     "last_seal": "13:19:59",
-    "open_times": 9,
+    "open_times": 2,
     "sealed_yi": 1.97,
     "float_yi": 2336.26,
     "turnover": 2.32,
     "amount_yi": 53.09,
-    "sector": "有色金属",
-    "reason": "铜价上涨+铜钴矿扩产+回购进展"
+    "sector": "工业金属"
    },
    {
     "code": "000408",
@@ -834,13 +798,12 @@
     "boards": 1,
     "first_seal": "11:27:36",
     "last_seal": "13:22:18",
-    "open_times": 2,
+    "open_times": 1,
     "sealed_yi": 0.39,
     "float_yi": 1101.37,
-    "turnover": 1.57,
+    "turnover": 1.58,
     "amount_yi": 16.87,
-    "sector": "基础化工",
-    "reason": "铜价上涨+巨龙铜业+盐湖提锂"
+    "sector": "农化制品"
    },
    {
     "code": "688080",
@@ -854,8 +817,7 @@
     "float_yi": 25.01,
     "turnover": 4.83,
     "amount_yi": 1.15,
-    "sector": "通信",
-    "reason": "边缘AI+具身智能机器人+工业物联网"
+    "sector": "通信设备"
    },
    {
     "code": "603496",
@@ -864,13 +826,12 @@
     "boards": 1,
     "first_seal": "13:01:13",
     "last_seal": "13:12:13",
-    "open_times": 4,
+    "open_times": 1,
     "sealed_yi": 0.37,
     "float_yi": 75.22,
     "turnover": 10.42,
     "amount_yi": 7.57,
-    "sector": "计算机",
-    "reason": "网络安全+超节点+AI应用"
+    "sector": "计算机设"
    },
    {
     "code": "000737",
@@ -884,8 +845,7 @@
     "float_yi": 191.41,
     "turnover": 5.68,
     "amount_yi": 10.62,
-    "sector": "有色金属",
-    "reason": "精炼铜关税+沪铜触及涨停+铜精矿采购"
+    "sector": "工业金属"
    },
    {
     "code": "002253",
@@ -899,8 +859,7 @@
     "float_yi": 15.6,
     "turnover": 5.59,
     "amount_yi": 0.85,
-    "sector": "计算机",
-    "reason": "参股信息安全企业+航空空管+整改报告"
+    "sector": "软件开发"
    },
    {
     "code": "002853",
@@ -914,8 +873,7 @@
     "float_yi": 26.0,
     "turnover": 2.13,
     "amount_yi": 0.54,
-    "sector": "轻工制造",
-    "reason": "定增过会+定制家居+控股权巩固"
+    "sector": "家居用品"
    },
    {
     "code": "688651",
@@ -929,8 +887,7 @@
     "float_yi": 20.26,
     "turnover": 37.11,
     "amount_yi": 7.15,
-    "sector": "计算机",
-    "reason": "网络安全+卫星互联网安全+抗量子密码"
+    "sector": "软件开发"
    },
    {
     "code": "603859",
@@ -944,8 +901,7 @@
     "float_yi": 83.61,
     "turnover": 4.23,
     "amount_yi": 3.43,
-    "sector": "计算机",
-    "reason": "具身智能+AI收入增长"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "605398",
@@ -959,8 +915,7 @@
     "float_yi": 37.41,
     "turnover": 4.91,
     "amount_yi": 1.76,
-    "sector": "计算机",
-    "reason": "AI运维+行业标准参编+短剧营销"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "002164",
@@ -974,8 +929,7 @@
     "float_yi": 137.12,
     "turnover": 13.31,
     "amount_yi": 17.26,
-    "sector": "机械设备",
-    "reason": "精密减速器+尼得科合作+机器人"
+    "sector": "通用设备"
    },
    {
     "code": "003033",
@@ -984,13 +938,12 @@
     "boards": 1,
     "first_seal": "13:24:18",
     "last_seal": "14:42:06",
-    "open_times": 2,
+    "open_times": 1,
     "sealed_yi": 0.28,
     "float_yi": 75.63,
     "turnover": 6.0,
     "amount_yi": 4.37,
-    "sector": "汽车",
-    "reason": "链式灵巧手+收购酷尔芯+液冷散热"
+    "sector": "摩托车及"
    },
    {
     "code": "688229",
@@ -1004,8 +957,7 @@
     "float_yi": 35.47,
     "turnover": 16.42,
     "amount_yi": 5.42,
-    "sector": "计算机",
-    "reason": "大模型可观测+昇腾生态"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "301557",
@@ -1019,8 +971,7 @@
     "float_yi": 16.07,
     "turnover": 10.13,
     "amount_yi": 1.51,
-    "sector": "电力设备",
-    "reason": "无人机壳体+复合材料+风电"
+    "sector": "风电设备"
    },
    {
     "code": "688030",
@@ -1032,40 +983,23 @@
     "open_times": 0,
     "sealed_yi": 0.37,
     "float_yi": 51.08,
-    "turnover": 16.59,
+    "turnover": 16.58,
     "amount_yi": 7.7,
-    "sector": "计算机",
-    "reason": "网络安全+ASIC安全产品+海外业务放量"
-   },
-   {
-    "code": "000573",
-    "name": "粤宏远A",
-    "pct": 9.99,
-    "boards": 1,
-    "first_seal": "13:55:27",
-    "last_seal": "14:13:00",
-    "open_times": 1,
-    "sealed_yi": 0.26,
-    "float_yi": 49.59,
-    "turnover": 30.7,
-    "amount_yi": 13.56,
-    "sector": "房地产",
-    "reason": "减速器+精密传动+收购金旺达+地天板"
+    "sector": "软件开发"
    },
    {
     "code": "688158",
-    "name": "优刻得",
+    "name": "优刻得-W",
     "pct": 19.99,
     "boards": 1,
     "first_seal": "13:55:42",
-    "last_seal": "13:55:42",
-    "open_times": 0,
+    "last_seal": "15:00:00",
+    "open_times": 1,
     "sealed_yi": 0.57,
     "float_yi": 121.69,
     "turnover": 11.08,
     "amount_yi": 12.82,
-    "sector": "计算机",
-    "reason": "海光天曦上线+AI智算+国产算力"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "000700",
@@ -1079,8 +1013,7 @@
     "float_yi": 186.82,
     "turnover": 11.43,
     "amount_yi": 20.32,
-    "sector": "汽车",
-    "reason": "人形机器人+机器人外覆盖件+汽车外饰件"
+    "sector": "汽车零部"
    },
    {
     "code": "300768",
@@ -1094,8 +1027,7 @@
     "float_yi": 105.71,
     "turnover": 16.05,
     "amount_yi": 16.08,
-    "sector": "计算机",
-    "reason": "网络安全+AI安全+算力交换机"
+    "sector": "软件开发"
    },
    {
     "code": "603039",
@@ -1109,8 +1041,7 @@
     "float_yi": 110.66,
     "turnover": 6.64,
     "amount_yi": 7.14,
-    "sector": "计算机",
-    "reason": "AI应用+协同办公+财税数字化+Agentic架构"
+    "sector": "软件开发"
    },
    {
     "code": "001326",
@@ -1124,8 +1055,7 @@
     "float_yi": 19.4,
     "turnover": 16.32,
     "amount_yi": 2.97,
-    "sector": "电子",
-    "reason": "机器人零部件+首次回购+薄膜铌酸锂"
+    "sector": "照明设备"
    },
    {
     "code": "920207",
@@ -1134,13 +1064,12 @@
     "boards": 1,
     "first_seal": "14:06:41",
     "last_seal": "14:22:50",
-    "open_times": 5,
+    "open_times": 4,
     "sealed_yi": 0.16,
     "float_yi": 15.53,
     "turnover": 27.51,
     "amount_yi": 3.98,
-    "sector": "计算机",
-    "reason": "具身智能+人形机器人+AI应用"
+    "sector": "软件开发"
    },
    {
     "code": "300017",
@@ -1154,8 +1083,7 @@
     "float_yi": 578.21,
     "turnover": 10.83,
     "amount_yi": 58.03,
-    "sector": "计算机",
-    "reason": "网络安全+边缘AI+MAGI-2开源"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "603956",
@@ -1169,8 +1097,7 @@
     "float_yi": 41.72,
     "turnover": 5.57,
     "amount_yi": 2.26,
-    "sector": "机械设备",
-    "reason": "拟收购臻璟新材+PCB钻针+智慧水务"
+    "sector": "专用设备"
    },
    {
     "code": "603040",
@@ -1184,8 +1111,7 @@
     "float_yi": 97.76,
     "turnover": 5.79,
     "amount_yi": 5.38,
-    "sector": "汽车",
-    "reason": "机器人丝杠+冷精密成形+滚柱丝杠"
+    "sector": "汽车零部"
    },
    {
     "code": "605566",
@@ -1199,8 +1125,7 @@
     "float_yi": 37.5,
     "turnover": 7.2,
     "amount_yi": 2.58,
-    "sector": "基础化工",
-    "reason": "柔性触觉传感器+机器人灵巧手+分散染料"
+    "sector": "化学制品"
    },
    {
     "code": "600131",
@@ -1214,8 +1139,7 @@
     "float_yi": 182.02,
     "turnover": 3.65,
     "amount_yi": 6.48,
-    "sector": "计算机",
-    "reason": "算电协同+能源数字化+央企市值管理"
+    "sector": "IT服务Ⅱ"
    },
    {
     "code": "600135",
@@ -1229,26 +1153,19 @@
     "float_yi": 41.61,
     "turnover": 9.69,
     "amount_yi": 3.76,
-    "sector": "基础化工",
-    "reason": "影像材料+TAC膜+锂电隔膜+国企改革"
+    "sector": "塑料"
    }
-  ],
-  "source": "同花顺问财",
-  "st_filtered": {
-   "limitup": 3,
-   "broken": 0,
-   "limitdown": 12
-  }
+  ]
  },
  "prev_limitup": {
   "date": "2026-12-30",
   "sample": 41,
-  "avg_pct": 2.14,
+  "avg_pct": 2.19,
   "up_ratio": 68.3,
   "big_loss": 7,
   "big_loss_ratio": 17.1,
-  "promoted": 7,
-  "promotion_rate": 17.1
+  "promoted": 8,
+  "promotion_rate": 19.5
  },
  "margin": {
   "date": "2026-12-30",
@@ -1257,78 +1174,7 @@
   "short_yi": 299.18,
   "net_buy_yi": -81.16
  },
- "sectors": [
-  {
-   "name": "电子",
-   "amount_yi": 2387.0,
-   "share": 18.23,
-   "up_ratio": 89.8,
-   "count": 512
-  },
-  {
-   "name": "计算机",
-   "amount_yi": 1825.2,
-   "share": 13.94,
-   "up_ratio": 97.2,
-   "count": 327
-  },
-  {
-   "name": "机械设备",
-   "amount_yi": 1096.8,
-   "share": 8.38,
-   "up_ratio": 88.5,
-   "count": 548
-  },
-  {
-   "name": "有色金属",
-   "amount_yi": 885.3,
-   "share": 6.76,
-   "up_ratio": 92.1,
-   "count": 139
-  },
-  {
-   "name": "电力设备",
-   "amount_yi": 876.2,
-   "share": 6.69,
-   "up_ratio": 88.3,
-   "count": 376
-  },
-  {
-   "name": "通信",
-   "amount_yi": 814.9,
-   "share": 6.22,
-   "up_ratio": 86.2,
-   "count": 130
-  },
-  {
-   "name": "汽车",
-   "amount_yi": 635.7,
-   "share": 4.86,
-   "up_ratio": 91.0,
-   "count": 289
-  },
-  {
-   "name": "医药生物",
-   "amount_yi": 632.2,
-   "share": 4.83,
-   "up_ratio": 89.1,
-   "count": 487
-  },
-  {
-   "name": "基础化工",
-   "amount_yi": 484.7,
-   "share": 3.7,
-   "up_ratio": 86.1,
-   "count": 410
-  },
-  {
-   "name": "银行",
-   "amount_yi": 407.0,
-   "share": 3.11,
-   "up_ratio": 0.0,
-   "count": 42
-  }
- ],
+ "sectors": [],
  "flags": [
   {
    "name": "量能收缩",
@@ -1346,5 +1192,8 @@
    "basis": "涨停 77 家 / 跌停 16 家"
   }
  ],
- "warnings": []
+ "warnings": [
+  "东财全市场快照暂不可用（RuntimeError）",
+  "东财全市场快照不可用，已降级为腾讯排行：不含科创板/北交所，行业数据暂缺"
+ ]
 }
