@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股环境看板</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --line:#e5e9f0; --text:#1a2230; --muted:#6b7688;
+    --up:#d23b3b; --down:#12996b; --flat:#98a2b3; --accent:#2563eb;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:14px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 20px 40px}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+  h1{font-size:20px;margin:0;letter-spacing:.5px}
+  .sub{margin:2px 0 0;color:var(--muted);font-size:12px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:500}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .pill.live{color:#b45309;border-color:#f3d19e;background:#fff7e6}
+  .pill.done{color:#0f6e56;border-color:#b7e4d4;background:#ecf9f4}
+  .pill.off{color:#475467;border-color:#dfe3ea;background:#f2f4f7}
+  button{font:inherit;cursor:pointer}
+  #refresh{font-size:12px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--text)}
+  #refresh:hover{border-color:#c6cede}
+  .banner{display:none;background:#fff8e6;border:1px solid #f3d9a4;color:#7a4b00;border-radius:10px;
+    padding:8px 12px;font-size:12px;margin-bottom:12px}
+  .banner.show{display:block}
+  .banner.err{background:#fdecec;border-color:#f5b5b5;color:#8f1d1d}
+  .banner ul{margin:2px 0 0;padding-left:18px}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;min-height:108px}
+  .kpi .label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;align-items:center}
+  .kpi .tag{font-size:11px;color:#98a2b3;border:1px solid var(--line);border-radius:6px;padding:0 5px}
+  .kpi .val{font-size:26px;font-weight:600;line-height:1.25;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .kpi .val small{font-size:13px;font-weight:400;color:var(--muted);margin-left:2px}
+  .kpi .sub{font-size:12px;color:var(--muted);line-height:1.45}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+  .row .card{margin-bottom:0}
+  .card h2{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+  .card h2 .hint{font-size:12px;font-weight:400;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  th{text-align:left;color:var(--muted);font-weight:400;font-size:12px;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:6px;border-bottom:1px solid #f0f2f6;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .num{text-align:right}
+  .name b{font-weight:500}
+  .name small{color:var(--muted);margin-left:6px}
+  .scroll{max-height:430px;overflow:auto;margin:-2px -4px 0}
+  .scroll thead th{position:sticky;top:0;background:#fff;z-index:1}
+  .scroll td.reason{white-space:normal;max-width:220px;min-width:150px;color:var(--muted);font-size:12px;line-height:1.4}
+  .dist{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#eef1f5;margin:6px 0 10px}
+  .dist i{display:block;height:100%}
+  .dist-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:12px;color:var(--muted)}
+  .dist-labels div{text-align:center}
+  .dist-labels b{display:block;font-size:13px;color:var(--text);font-weight:500}
+  .sector{display:grid;grid-template-columns:96px 1fr 92px 58px;gap:8px;align-items:center;font-size:13px;padding:5px 0}
+  .sector .track{height:8px;background:#eef1f5;border-radius:4px;overflow:hidden}
+  .sector .track i{display:block;height:100%;background:#5b8def;border-radius:4px}
+  .sector .amt{text-align:right;font-variant-numeric:tabular-nums}
+  .sector .sh{text-align:right;color:var(--muted);font-size:12px}
+  .flag{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f2f6;font-size:13px}
+  .flag:last-child{border-bottom:none}
+  .flag .st{flex:0 0 auto;font-size:12px;padding:1px 8px;border-radius:999px;margin-top:1px}
+  .flag .st.hit{background:#fdecec;color:#b42318;border:1px solid #f5b5b5}
+  .flag .st.ok{background:#f2f4f7;color:#667085;border:1px solid #e4e7ec}
+  .flag b{font-weight:500;margin-right:6px}
+  .flag span{color:var(--muted)}
+  .toolbar{display:flex;gap:6px;margin-bottom:8px}
+  .toolbar button{font-size:12px;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .toolbar button.on{background:#eef4ff;border-color:#bcd3ff;color:var(--accent)}
+  .note{color:var(--muted);font-size:12px;margin:8px 0 0}
+  footer{color:var(--muted);font-size:12px;line-height:1.8;margin-top:16px}
+  .empty{color:var(--muted);font-size:13px;padding:8px 0}
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:860px){.row{grid-template-columns:1fr}}
+  @media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.wrap{padding:14px 12px 30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>A股环境看板</h1>
+      <p class="sub">盘后环境快照 · 静态数据版（路线 B：固定路径 latest.json）</p>
+    </div>
+    <div class="meta">
+      <span id="state" class="pill off">加载中…</span>
+      <span>行情日 <b id="asof">—</b></span>
+      <span>采集 <b id="fetched">—</b></span>
+      <span id="countdown"></span>
+      <button id="refresh">立即刷新</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner"></div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="row">
+    <div class="card">
+      <h2>主要指数 <span class="hint" id="idx-hint"></span></h2>
+      <div id="indices"></div>
+    </div>
+    <div class="card">
+      <h2>涨跌分布 <span class="hint" id="dist-hint"></span></h2>
+      <div id="dist"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>涨停梯队 <span class="hint" id="lu-hint"></span></h2>
+    <div class="toolbar" id="lu-filter">
+      <button data-f="all" class="on">全部</button>
+      <button data-f="lb">连板（≥2 板）</button>
+      <button data-f="fb">首板</button>
+    </div>
+    <div id="zt"></div>
+  </section>
+
+  <section class="row">
+    <div class="card">
+      <h2>行业成交重心 <span class="hint" id="sec-hint"></span></h2>
+      <div id="sectors"></div>
+    </div>
+    <div class="card">
+      <h2>风险提示 <span class="hint">固定规则 · 仅陈述依据</span></h2>
+      <div id="flags"></div>
+    </div>
+  </section>
+
+  <footer>
+    数据来源：<span id="src-note">腾讯行情（指数快照）、东方财富公开接口（涨停/炸板/跌停池、两融、全市场快照）</span>；页面每 60 秒读取一次 <code>data/latest.json</code>，数据由定时任务在交易时段覆盖更新。
+    缺测显示“—”，不补零、不延用上日值；盘中数值为实时快照，非收盘定稿。本页面仅整理公开数据，不构成投资建议。
+  </footer>
+</div>
+
+<script>
+const DATA_URL = window.__DATA_URL__ || './data/latest.json';
+const REFRESH_MS = 60000;
+const S = { data: null, lastOk: 0, error: '', filter: 'all', nextAt: 0 };
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ratio = v => Math.max(0, Math.min(100, Number.isFinite(Number(v)) ? Number(v) : 0));
+const num = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v)) ? '—'
+  : Number(v).toLocaleString('zh-CN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const signed = (v, d = 2, unit = '') => (v === null || v === undefined) ? '—'
+  : (v > 0 ? '+' : '') + Number(v).toFixed(d) + unit;
+const toneOf = v => v === null || v === undefined ? '' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
+
+function kpi(label, value, unit, sub, tone = '', tag = '') {
+  return `<div class="kpi">
+    <div class="label"><span>${label}</span>${tag ? `<span class="tag">${tag}</span>` : ''}</div>
+    <div class="val ${tone}">${value}<small>${unit || ''}</small></div>
+    <div class="sub">${sub}</div>
+  </div>`;
+}
+
+function renderKpis(d) {
+  const b = d.breadth, lu = d.limitup, to = d.turnover, p = d.prev_limitup, m = d.margin;
+  const cards = [];
+  if (b) {
+    cards.push(kpi('上涨占比', num(b.up_ratio, 1) + '%', '', `涨 <b class="up">${num(b.up)}</b> · 跌 <b class="down">${num(b.down)}</b> · 平 ${num(b.flat)}<br>中位 ${signed(b.median_pct, 2, '%')}`, b.up_ratio >= 50 ? 'up' : 'down', b.partial ? '不含科创板' : ''));
+  } else {
+    cards.push(kpi('上涨占比', '—', '', '全市场快照暂不可用'));
+  }
+  cards.push(kpi('涨停 / 跌停', `${num(lu.count)} / ${num(lu.limitdown)}`, '家',
+    `炸板 ${num(lu.broken)} · 封板率 ${num(lu.seal_rate, 1)}%`, lu.limitdown > lu.count ? 'down' : 'up'));
+  cards.push(kpi('最高连板', num(lu.max_board), '板', `连板 ${num(lu.lianban)} 家 · 首板 ${num(lu.first_board)} 家`, lu.max_board >= 5 ? 'up' : ''));
+  const ratioTxt = to.ratio_ma20 == null ? '20 日均额 —（历史样本不足）' : `20 日均额 ${num(to.ratio_ma20, 1)}%`;
+  const chgTxt = to.chg_pct == null ? '较上日 —' : `较上日 <span class="${toneOf(to.chg_pct)}">${signed(to.chg_pct, 1, '%')}</span>`;
+  cards.push(kpi('两市成交额', num(to.total_yi, 0), '亿元', `${chgTxt} · ${ratioTxt}`, ''));
+  if (p) {
+    cards.push(kpi('昨涨停今日', signed(p.avg_pct, 2, '%'), '', `上涨 ${num(p.up_ratio, 1)}% · 晋级 ${num(p.promotion_rate, 1)}%<br>大跌(≤-5%) ${num(p.big_loss_ratio, 1)}%`, toneOf(p.avg_pct)));
+  } else {
+    cards.push(kpi('昨涨停今日', '—', '', '昨日涨停池暂不可用'));
+  }
+  if (m) {
+    cards.push(kpi('两融余额', num(m.balance_yi, 0), '亿元', `${esc(String(m.date || '').slice(5))} · 融资净买入 <span class="${toneOf(m.net_buy_yi)}">${signed(m.net_buy_yi, 1, ' 亿')}</span>`, toneOf(m.net_buy_yi)));
+  } else {
+    cards.push(kpi('两融余额', '—', '', '两融数据暂不可用'));
+  }
+  $('#kpis').innerHTML = cards.join('');
+}
+
+function renderIndices(d) {
+  const rows = (d.indices || []).map(x => `<tr>
+    <td class="name"><b>${esc(x.name)}</b><small>${esc(x.code)}</small></td>
+    <td class="num">${num(x.close, 2)}</td>
+    <td class="num ${toneOf(x.pct)}">${signed(x.pct, 2, '%')}</td>
+    <td class="num">${num(x.amount_yi, 0)}</td></tr>`).join('');
+  $('#indices').innerHTML = `<table><thead><tr><th>指数</th><th class="num">收盘</th><th class="num">涨跌幅</th><th class="num">成交额(亿)</th></tr></thead><tbody>${rows}</tbody></table>`;
+  $('#idx-hint').textContent = d.as_of_time ? `行情时间 ${d.as_of_time}` : '';
+}
+
+function renderDist(d) {
+  const b = d.breadth;
+  if (!b) { $('#dist').innerHTML = '<div class="empty">涨跌分布暂不可用</div>'; $('#dist-hint').textContent = ''; return; }
+  const total = b.total || 1;
+  const five = Array.isArray(b.five) && b.five.length === 5 ? b.five : [0, 0, 0, 0, 0];
+  const cols = ['#d23b3b', '#eb9a9a', '#b8c0cc', '#7fc9ab', '#12996b'];
+  const names = ['涨超5%', '涨0~5%', '平盘', '跌0~5%', '跌超5%'];
+  const bars = five.map((n, i) => `<i style="width:${ratio(n / total * 100).toFixed(2)}%;background:${cols[i]}"></i>`).join('');
+  const labels = five.map((n, i) => `<div><b>${num(n)}</b>${names[i]}</div>`).join('');
+  $('#dist').innerHTML = `<div class="dist">${bars}</div><div class="dist-labels">${labels}</div>
+    <p class="note">样本 ${num(b.total)} 只 · 来源：${esc(b.source)}${b.partial ? ' · 不含科创板/北交所' : '（沪深，不含北交所）'}</p>`;
+  $('#dist-hint').textContent = `中位数 ${signed(b.median_pct, 2, '%')}`;
+}
+
+function renderZt(d) {
+  const lu = d.limitup;
+  $('#lu-hint').textContent = `涨停 ${lu.count} · 炸板 ${lu.broken} · 跌停 ${lu.limitdown} · 封板率 ${num(lu.seal_rate, 1)}%`;
+  const rows = (lu.stocks || []).filter(s => S.filter === 'all' ? true : S.filter === 'lb' ? s.boards >= 2 : s.boards === 1);
+  if (!rows.length) { $('#zt').innerHTML = '<div class="empty">当前筛选下没有涨停记录</div>'; return; }
+  const body = rows.map(s => `<tr>
+    <td class="name"><b>${esc(s.name)}</b><small>${esc(s.code)}</small></td>
+    <td><span class="${s.boards >= 2 ? 'up' : ''}">${s.boards} 板</span></td>
+    <td>${esc(s.first_seal)}</td>
+    <td class="num">${num(s.sealed_yi, 2)}</td>
+    <td class="num">${num(s.float_yi, 1)}</td>
+    <td class="num">${num(s.turnover, 1)}%</td>
+    <td>${esc(s.sector)}</td>
+    <td class="num ${toneOf(s.pct)}">${signed(s.pct, 2, '%')}</td>
+    <td class="reason">${esc(s.reason || '—')}</td></tr>`).join('');
+  $('#zt').innerHTML = `<div class="scroll"><table>
+    <thead><tr><th>股票</th><th>连板</th><th>首封</th><th class="num">封单(亿)</th><th class="num">流通(亿)</th><th class="num">换手</th><th>行业</th><th class="num">涨幅</th><th>原因</th></tr></thead>
+    <tbody>${body}</tbody></table></div>
+    <p class="note">共 ${rows.length} 家 · 按连板数、首封时间排序 · 数据来自${esc(lu.source || '东财涨停池')}（盘中为实时快照，收盘后为定稿）</p>`;
+}
+
+function renderSectors(d) {
+  const list = d.sectors || [];
+  if (!list.length) {
+    $('#sectors').innerHTML = '<div class="empty">行业数据暂不可用：全市场快照当前处于降级模式（东财 clist 不可达），恢复后自动补全。</div>';
+    $('#sec-hint').textContent = '';
+    return;
+  }
+  const max = Math.max(...list.map(x => x.amount_yi), 1);
+  const totalCount = list.reduce((a, x) => a + (x.count || 0), 0);
+  $('#sectors').innerHTML = list.map(x => `<div class="sector">
+    <span>${esc(x.name)}</span>
+    <span class="track"><i style="width:${ratio(x.amount_yi / max * 100).toFixed(1)}%"></i></span>
+    <span class="amt">${num(x.amount_yi, 0)} 亿</span>
+    <span class="sh">${num(x.share, 1)}%</span></div>`).join('')
+    + `<p class="note">按成交额降序 · 上榜行业共 ${num(totalCount)} 只成分股 · 份额为占全样本成交额比例</p>`;
+  $('#sec-hint').textContent = `Top ${list.length}`;
+}
+
+function renderFlags(d) {
+  const flags = d.flags || [];
+  $('#flags').innerHTML = flags.map(f => `<div class="flag">
+    <span class="st ${f.hit ? 'hit' : 'ok'}">${f.hit ? '触发' : '未触发'}</span>
+    <div><b>${esc(f.name)}</b><span>${esc(f.basis)}</span></div></div>`).join('')
+    + `<p class="note">规则为固定阈值：量能 &lt;80%、昨涨停大跌占比 ≥30%、跌停多于涨停。仅陈述依据，不做预测。</p>`;
+}
+
+function renderBanner() {
+  const d = S.data, el = $('#banner');
+  const msgs = [];
+  if (S.error) msgs.push(`读取 latest.json 失败（${esc(S.error)}），当前展示的是 ${S.lastOk ? '上一次成功数据' : '空数据'}。`);
+  if (d && d.warnings && d.warnings.length) msgs.push(...d.warnings.map(esc));
+  if (d && d.fetched_ts) {
+    const ageHours = (Date.now() / 1000 - Number(d.fetched_ts)) / 3600;
+    if (Number.isFinite(ageHours) && ageHours > 36) {
+      msgs.push(`当前快照已超过 ${Math.floor(ageHours)} 小时未更新，请检查采集任务或数据源。`);
+    }
+  }
+  if (!msgs.length) { el.className = 'banner'; el.innerHTML = ''; return; }
+  el.className = 'banner show' + (S.error ? ' err' : '');
+  el.innerHTML = `<b>数据源提示</b><ul>${msgs.map(m => `<li>${m}</li>`).join('')}</ul>`;
+}
+
+function render() {
+  const d = S.data;
+  if (!d) return;
+  const st = $('#state');
+  st.className = 'pill ' + (d.market_state === 'intraday' ? 'live' : d.market_state === 'closed' ? 'done' : 'off');
+  st.textContent = d.market_state_label || '';
+  $('#asof').textContent = d.as_of || '—';
+  $('#fetched').textContent = String(d.fetched_at || '').slice(5, 16) || '—';
+  $('#src-note').textContent = d.data_source === 'ifind'
+    ? '同花顺 iFinD 数据接口（问财、实时行情、历史行情），两融来自东方财富公开接口'
+    : '腾讯行情（指数快照）、东方财富公开接口（涨停/炸板/跌停池、两融、全市场快照）';
+  renderBanner();
+  renderKpis(d); renderIndices(d); renderDist(d); renderZt(d); renderSectors(d); renderFlags(d);
+}
+
+function dataUrlWithCacheBust() {
+  // DATA_URL 可能已带查询参数（如 ?sharecode=...），需正确选择 ? 或 &
+  return DATA_URL + (DATA_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+}
+
+async function load() {
+  S.nextAt = Date.now() + REFRESH_MS;
+  try {
+    const r = await fetch(dataUrlWithCacheBust(), {cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    S.data = await r.json();
+    S.lastOk = Date.now();
+    S.error = '';
+    render();
+  } catch (e) {
+    // 鸿蒙端由原生定时推送快照时，跨域拉取失败不弹错误条（有快照即视为正常）
+    if (!(window.__NATIVE__ && S.data)) S.error = e.message || '网络错误';
+    renderBanner();
+  }
+}
+
+$('#lu-filter').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  S.filter = btn.dataset.f;
+  document.querySelectorAll('#lu-filter button').forEach(b => b.classList.toggle('on', b === btn));
+  if (S.data) renderZt(S.data);
+});
+$('#refresh').addEventListener('click', load);
+
+setInterval(() => {
+  const left = Math.max(0, Math.ceil((S.nextAt - Date.now()) / 1000));
+  $('#countdown').textContent = left ? `${left}s 后自动刷新` : '刷新中…';
+  if (Date.now() >= S.nextAt) load();
+}, 1000);
+
+// 鸿蒙原生层通过 runJavaScript 定时推送最新快照（规避 WebView 跨域限制）
+window.__applySnapshot = function (d) {
+  if (!d || typeof d !== 'object') return;
+  S.data = d;
+  S.lastOk = Date.now();
+  S.error = '';
+  render();
+};
+
+if (window.__SNAPSHOT__) { S.data = window.__SNAPSHOT__; S.lastOk = Date.now(); render(); }
+load();
+</script>
+</body>
+</html>

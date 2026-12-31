@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+config/*.local.json
+config/*.log
+config/*.exitcode
+!config/*.example.json
+
+# HarmonyOS/DevEco generated files
+app/harmony/.hvigor/
+app/harmony/**/build/
+app/harmony/oh_modules/
+app/harmony/local.properties
+app/harmony/.idea/
+
+# Local inspection and test artifacts
+work/
+*.tmp
+
+# 本机交接与旧云主机方案文档（不入库）
+HANDOFF_FOR_CHATGPT.md
+deploy/

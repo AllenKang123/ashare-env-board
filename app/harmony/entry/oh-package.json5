@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "A股环境看板入口模块",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {}
+}
