@@ -3,8 +3,8 @@
  "data_source": "free",
  "as_of": "2026-12-31",
  "as_of_time": "2026-12-31 16:14",
- "fetched_at": "2027-01-01 15:45:25 +0800",
- "fetched_ts": 1798789525,
+ "fetched_at": "2027-01-02 00:06:23 +0800",
+ "fetched_ts": 1798819583,
  "market_state": "holiday",
  "market_state_label": "休市 · 显示最近收盘",
  "is_final": true,
@@ -1193,6 +1193,7 @@
   }
  ],
  "warnings": [
+  "成交额历史回填失败（使用本地历史，连接被重置或超时）",
   "东财全市场快照暂不可用（RuntimeError）",
   "东财全市场快照不可用，已降级为腾讯排行：不含科创板/北交所，行业数据暂缺"
  ]
